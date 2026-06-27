@@ -71,6 +71,27 @@ cargo test
 The generated HTML files can be opened directly in a browser and visually compared against
 reports produced by the Python QuantStats library.
 
+## CLI Usage
+
+A thin `quantstats-rs` binary wraps `html()` so scripts and agent skills can generate a tear
+sheet from a returns CSV without writing Rust. It adds no dependencies beyond `chrono`.
+
+```bash
+# Install the binary (or use `cargo run --bin quantstats-rs -- report ...` from the repo)
+cargo install --path .
+
+# Strategy-only tear sheet
+quantstats-rs report --returns returns.csv -o tearsheet.html --strategy-title "My Strat"
+
+# Strategy vs benchmark
+quantstats-rs report --returns returns.csv --benchmark spy.csv \
+    --benchmark-title "SPY" --rf 0.02 --periods 252 -o tearsheet.html
+```
+
+Input CSV is two columns `date,return` where `date` is `YYYY-MM-DD` and `return` is the
+period return as a decimal fraction (`0.01` == +1%). A header row, blank lines, and `#`
+comments are skipped. Run `quantstats-rs --help` for all flags.
+
 ## Library Usage
 
 Add a dependency from crates.io:
